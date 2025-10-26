@@ -23,10 +23,16 @@ public class BookServiceImpl implements BookService {
 
     @Override
     @Transactional
-    public Book create(String bookName, Long studentId) {
+    public Book create(Long bookId, String bookName, Long studentId) {
+        if (bookRepo.existsById(bookId)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Book ID already exists: " + bookId);
+        }
+
         Student student = studentService.getById(studentId);
 
         Book book = new Book();
+        book.setId(bookId);
+
         book.setBookName(bookName);
         book.setBookDate(LocalDateTime.now());
         book.setStudent(student);

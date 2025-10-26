@@ -23,6 +23,14 @@ public class BookController {
     public Book create(@RequestBody Map<String, Object> requestBody) {
         String bookName = (String) requestBody.get("bookName");
 
+        Long bookId;
+        try {
+            bookId = ((Number) requestBody.get("id")).longValue();
+        } catch (Exception e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid or missing 'id' for the book");
+        }
+
+
         Long studentId;
         try {
             studentId = ((Number) requestBody.get("student_Id")).longValue();
@@ -34,7 +42,7 @@ public class BookController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Missing or invalid 'bookName'");
         }
 
-        return service.create(bookName, studentId);
+        return service.create(bookId, bookName, studentId);
     }
 
 

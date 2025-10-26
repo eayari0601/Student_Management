@@ -25,15 +25,12 @@ public class StudentIdCardServiceImpl implements StudentIdCardService {
     @Override
     @Transactional
     public StudentIdCard create(String cardNumber, Long studentId) {
-        // 1. Check for one-to-one constraint violation (a student should only have one card)
         if (cardRepo.findByStudentId(studentId).isPresent()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Student already has a Student ID Card.");
         }
 
-        // 2. Retrieve the student.
         Student student = studentService.getById(studentId);
 
-        // 3. Create the new card.
         StudentIdCard card = new StudentIdCard();
         card.setCardNumber(cardNumber);
         card.setStudent(student);
